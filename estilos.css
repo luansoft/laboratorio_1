@@ -1,0 +1,340 @@
+:root {
+    /* 1. Paleta de Colores (Moderno & Equilibrado) */
+    --primary: #3b82f6;        /* Azul eléctrico */
+    --primary-dark: #1d4ed8;
+    --secondary: #64748b;      /* Gris azulado */
+    --accent: #f59e0b;         /* Ámbar para llamadas a la acción */
+    
+    --bg-main: #f8fafc;        /* Fondo muy claro */
+    --bg-card: #ffffff;        /* Fondo de tarjetas */
+    --text-main: #0f172a;      /* Azul casi negro para lectura */
+    --text-muted: #475569;     /* Gris para textos secundarios */
+
+    /* 2. Escala de Espaciado (Para que todo esté alineado) */
+    --space-xs: 4px;
+    --space-s: 8px;
+    --space-m: 16px;
+    --space-l: 32px;
+    --space-xl: 64px;
+
+    /* 3. Tipografía */
+    --font-main: 'Inter', system-ui, sans-serif;
+    --fs-base: 16px;
+    --fs-h1: 2.5rem;
+    --fs-p: 1rem;
+
+    /* 4. Efectos (Lo que da el toque "lindo") */
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --transition: all 0.3s ease;
+}
+
+/*fin del :root - ahora va el reset y luego  etiquetas tipo button{}*/
+
+/* El Reset (Agrégalo justo debajo de tu :root)  CSS*/
+/* 1. Reset Global */
+*, *::before, *::after {
+    box-sizing: border-box; /* Fundamental: el padding no suma al ancho total */
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Suavizado de fuente y altura total */
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased; /* Hace que la letra se vea más fina/linda en Mac */
+}
+
+body {
+    min-height: 100vh;      /* Ocupa todo el alto de la pantalla */
+    line-height: 1.5;       /* Espaciado entre líneas para que sea legible */
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: var(--fs-base);
+}
+
+/* 3. Elementos Multimedia */
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;        /* Evita que las fotos se salgan del contenedor */
+    height: auto;
+}
+
+/* 4. Tipografía y Listas */
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.1;       /* Títulos más compactos se ven más estéticos */
+    text-wrap: balance;     /* Evita una sola palabra suelta en una línea nueva */
+}
+
+ul, ol {
+    list-style: none;       /* Quita los puntitos feos de las listas por defecto */
+}
+
+a {
+    text-decoration: none;  /* Quita el subrayado azul antiguo */
+    color: inherit;         /* Hereda el color del texto del padre */
+}
+
+/* 5. Formularios */
+input, button, textarea, select {
+    font: inherit;          /* Heredan la tipografía del body */
+}
+/*hasta aca va el documento 4 "reset" */
+
+/* Aplicacion de las variables declaradas en el :root - esto es parte del archivo 2*/
+
+button {
+    background-color: var(--primary);
+    color: white;
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius);
+    transition: var(--transition);
+    border: none;
+    box-shadow: var(--shadow);
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px); /* Un pequeño salto al pasar el mouse */
+}
+/*fin del archivo css 2*/
+
+/* inicio del documento 6 (el 5 ya esta mas abajo, aca armamos el "header")*/
+/* --- LAYOUT: HEADER --- */
+.main-header {
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo blanco con transparencia */
+    backdrop-filter: blur(10px);               /* Efecto de vidrio esmerilado */
+    position: sticky;
+    top: 0;
+    z-index: 1000;                             /* Asegura que siempre esté por encima de todo */
+    border-bottom: 1px solid #e2e8f0;
+    /* aca cambie para que el boton contacto no se salgo del header*/
+    /*height: 70px;*/
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
+    align-items: center;
+}
+
+/* --- LOGO --- */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.logo span {
+    color: var(--primary); /* Resalta una parte del logo con tu color principal */
+}
+
+/* --- NAVEGACIÓN --- */
+.nav-menu ul {
+    display: flex;
+    gap: var(--space-l); /* Espacio consistente entre links */
+    align-items: center;
+}
+
+.nav-menu a {
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--primary);
+}
+
+/* Estilo especial para el último link (botón de contacto) */
+.nav-btn {
+    background-color: var(--text-main);
+    color: white !important;
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+}
+
+.nav-btn:hover {
+    background-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+
+/*inicio documento css 5*- ya creamos el :root,el Reset global*/
+/* inicio del grid */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: var(--space-xl) auto; /* Separa el contenido del header */
+}
+
+.cards-grid {
+    display: grid;
+    /* Crea 3 columnas de igual tamaño */
+    grid-template-columns: repeat(3, 1fr); 
+    /* Espacio entre las tarjetas usando tu variable */
+    gap: var(--space-l); 
+}
+
+/* Ajuste opcional para las cards: quitamos el max-width fijo 
+   para que el Grid controle el ancho perfectamente */
+.card {
+    width: 100%; 
+    max-width: none; 
+}
+/* --- COMPONENTE: CARD --- */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden; /* Para que la imagen respete las esquinas redondeadas */
+    max-width: 350px;
+    transition: var(--transition);
+    border: 1px solid #e2e8f0; /* Un borde sutil */
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efecto de levitación */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+}
+
+.card-content {
+    padding: var(--space-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s); /* Espacio uniforme entre elementos internos */
+}
+
+.card-tag {
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+.card-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-s);
+}
+
+/* --- BOTÓN REUTILIZABLE --- */
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    padding: var(--space-s) var(--space-m);
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    align-self: flex-start; /* Evita que el botón ocupe todo el ancho */
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+/* footer */
+.main-footer {
+    background-color: var(--text-main); /* Fondo oscuro profesional */
+    color: white;
+    padding: var(--space-l) 0;
+    margin-top: var(--space-xl);
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: var(--space-m);
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+/* doc 8 css */
+/* Tabletas y pantallas medianas (menos de 1024px) */
+@media (max-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en lugar de 3 */
+    }
+}
+
+/* Celulares (menos de 768px) */
+@media (max-width: 768px) {
+    /* 1. Ajuste del Header */
+    .header-container {
+        flex-direction: column; /* Logo arriba, menú abajo */
+        /*gap: var(--space-s);*/
+        gap: var(--space-m);
+        padding: var(--space-s) 0;/*dos lineas agregadas para el boton contacto*/
+    }
+    
+    .nav-menu ul {
+        /*gap: var(--space-m);
+        font-size: 0.9rem;*/
+      flex-wrap: wrap;       /* Si los links no entran, saltan de línea */
+        justify-content: center;
+        gap: var(--space-s) var(--space-m); /* Menos espacio entre links */  /*las ultimas tres lineas las agregue para que el boton contacto no se salga*/
+    }
+    /* agregamos .nav-btn para que el boton contacto no se salga */
+    .nav-btn {
+        padding: 6px 12px;     /* Botón un poquito más pequeño en móvil */
+        font-size: 0.85rem;
+    }
+
+    /* 2. Ajuste de las Cards: ¡1 sola columna! */
+    .cards-grid {
+        grid-template-columns: 1fr; 
+        gap: var(--space-m);
+    }
+
+    /* 3. Ajuste del Footer */
+    .footer-container {
+        flex-direction: column;
+        gap: var(--space-m);
+        text-align: center;
+    }
+
+    /* 4. Tipografía más pequeña para móviles */
+    :root {
+        --fs-h1: 1.8rem;
+    }
+}
